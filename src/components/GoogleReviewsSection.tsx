@@ -10,6 +10,7 @@ import {RevealSection} from './MotionPrimitives';
 
 interface GoogleReviewsSectionProps {
   serviceFilter?: ReviewServiceSlug;
+  extraReviews?: GoogleReviewItem[];
   heading?: string;
   subheading?: string;
   showFilterTabs?: boolean;
@@ -124,9 +125,11 @@ function GoogleReviewCard({review}: {review: GoogleReviewItem}) {
         <div className="mt-3.5 flex items-center flex-wrap gap-2">
           <GoogleStarRow rating={review.rating} />
           <span className="text-xs text-[#5F6368]">{review.timeAgo}</span>
-          <span className="px-1.5 py-0.5 rounded bg-[#E8F0FE] text-[#1967D2] text-[10px] font-semibold uppercase tracking-wide">
-            NEW
-          </span>
+          {(review.timeAgo.includes('day') || review.timeAgo.includes('week')) && (
+            <span className="px-1.5 py-0.5 rounded bg-[#E8F0FE] text-[#1967D2] text-[10px] font-semibold uppercase tracking-wide">
+              NEW
+            </span>
+          )}
         </div>
 
         <p className="mt-3 text-sm text-[#3C4043] leading-relaxed">{review.text}</p>
@@ -145,6 +148,7 @@ function GoogleReviewCard({review}: {review: GoogleReviewItem}) {
 
 export function GoogleReviewsSection({
   serviceFilter,
+  extraReviews,
   heading = 'What clients say across our services',
   subheading = '15 client reviews across Google Visibility, AI Video Ads, Store Fixes, Social Media Management, Website & App Design, and Graphics Design.',
   showFilterTabs = false,
@@ -154,10 +158,11 @@ export function GoogleReviewsSection({
   );
 
   const effectiveFilter = serviceFilter ?? activeTab;
-  const visibleReviews =
+  const baseReviews =
     effectiveFilter === 'all'
       ? GOOGLE_REVIEWS
       : GOOGLE_REVIEWS.filter((item) => item.serviceSlug === effectiveFilter);
+  const visibleReviews = extraReviews?.length ? [...baseReviews, ...extraReviews] : baseReviews;
 
   return (
     <section
@@ -184,8 +189,20 @@ export function GoogleReviewsSection({
                 <GoogleStarRow rating={5} sizeClass="w-4 h-4" />
               </div>
               <p className="text-xs text-[#5F6368] mt-0.5">
-                Based on <strong className="font-semibold text-[#202124]">15 reviews</strong> across
-                6 services
+                {extraReviews?.length ? (
+                  <>
+                    Based on{' '}
+                    <strong className="font-semibold text-[#202124]">
+                      {visibleReviews.length} reviews
+                    </strong>{' '}
+                    for Google Visibility
+                  </>
+                ) : (
+                  <>
+                    Based on <strong className="font-semibold text-[#202124]">15 reviews</strong>{' '}
+                    across 6 services
+                  </>
+                )}
               </p>
             </div>
           </div>

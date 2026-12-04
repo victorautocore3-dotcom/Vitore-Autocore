@@ -7,6 +7,7 @@ import {AiVisibilityPanel} from '../components/AiVisibilityPanel';
 import {HeroEntrance, RevealSection} from '../components/MotionPrimitives';
 import {GoogleReviewsSection} from '../components/GoogleReviewsSection';
 import {BUSINESS_FACTS, PAGE_SEO} from '../data/business';
+import {GOOGLE_VISIBILITY_EXTRA_REVIEWS} from '../data/reviews';
 
 const GOOGLE_FAQS: FaqItem[] = [
   {
@@ -166,13 +167,15 @@ export function GoogleVisibilityPage() {
             </HeroEntrance>
 
             <HeroEntrance delay={0.12} className="lg:col-span-5">
-              <div className="h-full rounded-2xl overflow-hidden border border-[#2C2C28] bg-white flex items-center justify-center">
+              <div className="h-full min-h-[260px] rounded-2xl overflow-hidden border border-[#2C2C28] bg-white flex items-center justify-center">
                 <StudioImage
                   src="/hero-explainer.png"
                   fallbackSrc="/hero-explainer.png"
                   alt="SEO, AEO and GEO explained: rank on page 1, be in the answer box, be the recommendation"
+                  width={2480}
+                  height={1906}
                   eager
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain block"
                 />
               </div>
             </HeroEntrance>
@@ -186,13 +189,16 @@ export function GoogleVisibilityPage() {
             {VISIBILITY_TILES.map((photo) => (
               <div
                 key={photo.src}
-                className="rounded-xl overflow-hidden border border-[#2C2C28] bg-white flex items-center justify-center"
+                className="aspect-[3/2] rounded-xl overflow-hidden border border-[#2C2C28] bg-white flex items-center justify-center"
               >
                 <StudioImage
                   src={photo.src}
                   fallbackSrc={photo.src}
                   alt={photo.alt}
-                  className="w-full h-auto object-contain block"
+                  width={2400}
+                  height={1600}
+                  eager
+                  className="w-full h-full object-contain block"
                 />
               </div>
             ))}
@@ -235,12 +241,15 @@ export function GoogleVisibilityPage() {
               );
             })}
           </div>
-          <RevealSection className="mt-8 rounded-2xl overflow-hidden border border-[#2C2C28] bg-white">
+          <RevealSection className="mt-8 aspect-[3/2] rounded-2xl overflow-hidden border border-[#2C2C28] bg-white">
             <StudioImage
               src="/tile-map.png"
               fallbackSrc="/tile-map.png"
               alt="The Google map business list buyers see first"
-              className="w-full h-auto object-contain block"
+              width={2400}
+              height={1600}
+              eager
+              className="w-full h-full object-contain block"
             />
           </RevealSection>
         </div>
@@ -259,12 +268,15 @@ export function GoogleVisibilityPage() {
             </p>
           </RevealSection>
 
-          <RevealSection className="rounded-2xl overflow-hidden border border-[#2C2C28] bg-white">
+          <RevealSection className="aspect-[3/2] rounded-2xl overflow-hidden border border-[#2C2C28] bg-white">
             <StudioImage
               src="/tile-check.png"
               fallbackSrc="/tile-check.png"
               alt="AI visibility check: where a business stands before and after setup"
-              className="w-full h-auto object-contain block"
+              width={2400}
+              height={1600}
+              eager
+              className="w-full h-full object-contain block"
             />
           </RevealSection>
 
@@ -285,12 +297,15 @@ export function GoogleVisibilityPage() {
             </p>
           </RevealSection>
 
-          <RevealSection className="mt-8 rounded-2xl overflow-hidden border border-[#2C2C28] bg-white">
+          <RevealSection className="mt-8 aspect-[3/2] rounded-2xl overflow-hidden border border-[#2C2C28] bg-white">
             <StudioImage
               src="/tile-beforeafter.png"
               fallbackSrc="/tile-beforeafter.png"
               alt="Before and after: a business missing from page 1, then leading the list after setup"
-              className="w-full h-auto object-contain block"
+              width={2400}
+              height={1600}
+              eager
+              className="w-full h-full object-contain block"
             />
           </RevealSection>
 
@@ -327,20 +342,24 @@ export function GoogleVisibilityPage() {
 
       <GoogleReviewsSection
         serviceFilter="google-visibility"
+        extraReviews={GOOGLE_VISIBILITY_EXTRA_REVIEWS}
         heading="Google Visibility client reviews"
-        subheading="Feedback from small business owners after their Google Search, Maps, and AI answer engine setup."
+        subheading="Feedback from 23 small business owners after their Google Search, Maps, and AI answer engine setup."
       />
 
       <FaqSection items={GOOGLE_FAQS} />
 
       <section className="py-10 sm:py-14 border-t border-[#2C2C28]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-          <RevealSection className="rounded-2xl overflow-hidden border border-[#2C2C28] bg-white">
+          <RevealSection className="aspect-[3/2] rounded-2xl overflow-hidden border border-[#2C2C28] bg-white">
             <StudioImage
               src="/tile-brand.png"
               fallbackSrc="/tile-brand.png"
               alt="Victor Autocore's own website holding positions 1, 2 and 3 in a Google search for his name"
-              className="w-full h-auto object-contain block"
+              width={2400}
+              height={1600}
+              eager
+              className="w-full h-full object-contain block"
             />
           </RevealSection>
         </div>

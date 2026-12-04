@@ -6,6 +6,8 @@ interface StudioImageProps {
   alt: string;
   className?: string;
   eager?: boolean;
+  width?: number;
+  height?: number;
 }
 
 const DEFAULT_BACKUP_PHOTO =
@@ -17,20 +19,36 @@ export function StudioImage({
   alt,
   className = '',
   eager = false,
+  width,
+  height,
 }: StudioImageProps) {
   const [currentSrc, setCurrentSrc] = useState(src);
   const [triedFallback, setTriedFallback] = useState(false);
+  const [localRetries, setLocalRetries] = useState(0);
 
   useEffect(() => {
     setCurrentSrc(src);
     setTriedFallback(false);
+    setLocalRetries(0);
   }, [src]);
 
+  const isLocalAsset = currentSrc.startsWith('/');
+
   function handleError() {
+    if (src.startsWith('/') && localRetries < 2) {
+      const nextRetry = localRetries + 1;
+      setLocalRetries(nextRetry);
+      window.setTimeout(() => {
+        const sep = src.includes('?') ? '&' : '?';
+        setCurrentSrc(`${src}${sep}retry=${nextRetry}`);
+      }, 350 * nextRetry);
+      return;
+    }
+
     if (!triedFallback && fallbackSrc && currentSrc !== fallbackSrc) {
       setTriedFallback(true);
       setCurrentSrc(fallbackSrc);
-    } else if (currentSrc !== DEFAULT_BACKUP_PHOTO) {
+    } else if (!src.startsWith('/') && currentSrc !== DEFAULT_BACKUP_PHOTO) {
       setCurrentSrc(DEFAULT_BACKUP_PHOTO);
     }
   }
@@ -39,10 +57,13 @@ export function StudioImage({
     <img
       src={currentSrc}
       alt={alt}
-      referrerPolicy="no-referrer"
+      width={width}
+      height={height}
+      referrerPolicy={isLocalAsset ? undefined : 'no-referrer'}
       loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
       onError={handleError}
-      className={`${className} transition-transform duration-500 ease-out will-change-transform`}
+      className={`${className} transition-transform duration-500 ease-out`}
     />
   );
 }
