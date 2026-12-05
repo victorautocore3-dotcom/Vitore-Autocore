@@ -7,7 +7,6 @@ import {AiVisibilityPanel} from '../components/AiVisibilityPanel';
 import {HeroEntrance, RevealSection} from '../components/MotionPrimitives';
 import {GoogleReviewsSection} from '../components/GoogleReviewsSection';
 import {BUSINESS_FACTS, PAGE_SEO} from '../data/business';
-import {GOOGLE_VISIBILITY_EXTRA_REVIEWS} from '../data/reviews';
 
 const GOOGLE_FAQS: FaqItem[] = [
   {
@@ -342,9 +341,9 @@ export function GoogleVisibilityPage() {
 
       <GoogleReviewsSection
         serviceFilter="google-visibility"
-        extraReviews={GOOGLE_VISIBILITY_EXTRA_REVIEWS}
         heading="Google Visibility client reviews"
-        subheading="Feedback from 23 small business owners after their Google Search, Maps, and AI answer engine setup."
+        subheading="Feedback from 40 small business owners after their Google Search, Maps, and AI answer engine setup."
+        initialVisibleCount={12}
       />
 
       <FaqSection items={GOOGLE_FAQS} />

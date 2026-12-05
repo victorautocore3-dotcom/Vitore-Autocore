@@ -10,11 +10,20 @@ import {RevealSection} from './MotionPrimitives';
 
 interface GoogleReviewsSectionProps {
   serviceFilter?: ReviewServiceSlug;
-  extraReviews?: GoogleReviewItem[];
   heading?: string;
   subheading?: string;
   showFilterTabs?: boolean;
+  initialVisibleCount?: number;
 }
+
+const SERVICE_DISPLAY_NAMES: Record<ReviewServiceSlug, string> = {
+  'google-visibility': 'Google Visibility',
+  'ai-video-ads': 'AI Video Ads & Reels',
+  'store-fixes': 'Store Setup & Fixes',
+  'social-media-management': 'Social Media Management',
+  'website-design': 'Website & App Design',
+  'graphics-design': 'Graphics Design & Flyers',
+};
 
 function GoogleGLogo({className = 'w-5 h-5'}: {className?: string}) {
   return (
@@ -148,21 +157,30 @@ function GoogleReviewCard({review}: {review: GoogleReviewItem}) {
 
 export function GoogleReviewsSection({
   serviceFilter,
-  extraReviews,
   heading = 'What clients say across our services',
-  subheading = '15 client reviews across Google Visibility, AI Video Ads, Store Fixes, Social Media Management, Website & App Design, and Graphics Design.',
+  subheading = '100 client reviews across Google Visibility, AI Video Ads, Store Fixes, Social Media Management, Website & App Design, and Graphics Design.',
   showFilterTabs = false,
+  initialVisibleCount = 9,
 }: GoogleReviewsSectionProps) {
   const [activeTab, setActiveTab] = useState<'all' | ReviewServiceSlug>(
     serviceFilter ?? 'all'
   );
+  const [visibleCount, setVisibleCount] = useState(initialVisibleCount);
 
   const effectiveFilter = serviceFilter ?? activeTab;
-  const baseReviews =
+  const filteredReviews =
     effectiveFilter === 'all'
       ? GOOGLE_REVIEWS
       : GOOGLE_REVIEWS.filter((item) => item.serviceSlug === effectiveFilter);
-  const visibleReviews = extraReviews?.length ? [...baseReviews, ...extraReviews] : baseReviews;
+
+  const displayedReviews = filteredReviews.slice(0, visibleCount);
+  const remainingCount = filteredReviews.length - displayedReviews.length;
+  const nextBatchSize = Math.min(12, remainingCount);
+
+  function handleTabChange(slug: 'all' | ReviewServiceSlug) {
+    setActiveTab(slug);
+    setVisibleCount(initialVisibleCount);
+  }
 
   return (
     <section
@@ -189,17 +207,20 @@ export function GoogleReviewsSection({
                 <GoogleStarRow rating={5} sizeClass="w-4 h-4" />
               </div>
               <p className="text-xs text-[#5F6368] mt-0.5">
-                {extraReviews?.length ? (
+                {serviceFilter ? (
                   <>
                     Based on{' '}
                     <strong className="font-semibold text-[#202124]">
-                      {visibleReviews.length} reviews
+                      {filteredReviews.length} reviews
                     </strong>{' '}
-                    for Google Visibility
+                    for {SERVICE_DISPLAY_NAMES[serviceFilter]}
                   </>
                 ) : (
                   <>
-                    Based on <strong className="font-semibold text-[#202124]">15 reviews</strong>{' '}
+                    Based on{' '}
+                    <strong className="font-semibold text-[#202124]">
+                      {GOOGLE_REVIEWS.length} reviews
+                    </strong>{' '}
                     across 6 services
                   </>
                 )}
@@ -220,7 +241,7 @@ export function GoogleReviewsSection({
                 <button
                   key={tab.slug}
                   type="button"
-                  onClick={() => setActiveTab(tab.slug)}
+                  onClick={() => handleTabChange(tab.slug)}
                   className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer inline-flex items-center gap-2 ${
                     isSelected
                       ? 'bg-white text-[#202124] border border-[#DADCE0] shadow-sm font-semibold'
@@ -244,12 +265,53 @@ export function GoogleReviewsSection({
         )}
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleReviews.map((review, index) => (
-            <RevealSection key={review.id} delay={(index % 3) * 0.04} className="h-full">
+          {displayedReviews.map((review) => (
+            <div key={review.id} className="h-full">
               <GoogleReviewCard review={review} />
-            </RevealSection>
+            </div>
           ))}
         </div>
+
+        {filteredReviews.length > initialVisibleCount && (
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#2C2C28]">
+            <p className="text-sm text-[#85847E] tabular-nums">
+              Showing <strong className="font-semibold text-[#F4F3EE]">{displayedReviews.length}</strong>{' '}
+              of <strong className="font-semibold text-[#F4F3EE]">{filteredReviews.length}</strong>{' '}
+              reviews
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              {remainingCount > 0 ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 12)}
+                    className="px-5 py-2.5 rounded-md bg-white hover:bg-[#F1F3F4] text-[#202124] border border-[#DADCE0] text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    Load {nextBatchSize} more reviews
+                  </button>
+                  {remainingCount > 12 && (
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(filteredReviews.length)}
+                      className="px-5 py-2.5 rounded-md bg-[#1C1C1A] hover:border-[#F59E0B] text-[#F4F3EE] border border-[#2C2C28] text-sm font-medium transition-colors cursor-pointer"
+                    >
+                      Show all {filteredReviews.length} reviews
+                    </button>
+                  )}
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(initialVisibleCount)}
+                  className="px-5 py-2.5 rounded-md bg-[#1C1C1A] hover:border-[#F59E0B] text-[#F4F3EE] border border-[#2C2C28] text-sm font-medium transition-colors cursor-pointer"
+                >
+                  Show fewer reviews
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
