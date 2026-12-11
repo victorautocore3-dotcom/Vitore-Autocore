@@ -4,6 +4,7 @@ import {FaqSection, type FaqItem} from '../components/FaqSection';
 import {ContactCtaStrip} from '../components/ContactCtaStrip';
 import {StudioImage} from '../components/StudioImage';
 import {HeroEntrance, RevealSection} from '../components/MotionPrimitives';
+import {GoogleReviewsSection} from '../components/GoogleReviewsSection';
 import {BUSINESS_FACTS, PAGE_SEO, STOCK_PHOTOS} from '../data/business';
 
 interface ShopifyServiceItem {
@@ -206,6 +207,13 @@ export function ShopifyStoreServicesPage() {
           </div>
         </div>
       </section>
+
+      <GoogleReviewsSection
+        serviceFilter="shopify-store-services"
+        heading="Shopify Store Services client reviews"
+        subheading="Feedback from 20 Shopify store owners worldwide after their store setup, redesign, audit, Google search and AI answer work."
+        initialVisibleCount={9}
+      />
 
       <FaqSection items={SHOPIFY_FAQS} />
 

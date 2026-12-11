@@ -18,6 +18,7 @@ interface GoogleReviewsSectionProps {
 
 const SERVICE_DISPLAY_NAMES: Record<ReviewServiceSlug, string> = {
   'google-visibility': 'Google Visibility',
+  'shopify-store-services': 'Shopify Store Services',
   'ai-video-ads': 'AI Video Ads & Reels',
   'store-fixes': 'Store Setup & Fixes',
   'social-media-management': 'Social Media Management',
@@ -158,7 +159,7 @@ function GoogleReviewCard({review}: {review: GoogleReviewItem}) {
 export function GoogleReviewsSection({
   serviceFilter,
   heading = 'What clients say across our services',
-  subheading = '100 client reviews across Google Visibility, AI Video Ads, Store Fixes, Social Media Management, Website & App Design, and Graphics Design.',
+  subheading = '120 client reviews across Google Visibility, Shopify Store Services, AI Video Ads, Store Fixes, Social Media Management, Website & App Design, and Graphics Design.',
   showFilterTabs = false,
   initialVisibleCount = 9,
 }: GoogleReviewsSectionProps) {
@@ -221,7 +222,7 @@ export function GoogleReviewsSection({
                     <strong className="font-semibold text-[#202124]">
                       {GOOGLE_REVIEWS.length} reviews
                     </strong>{' '}
-                    across 6 services
+                    across 7 services
                   </>
                 )}
               </p>

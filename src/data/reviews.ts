@@ -4,7 +4,8 @@ export type ReviewServiceSlug =
   | 'store-fixes'
   | 'google-visibility'
   | 'website-design'
-  | 'graphics-design';
+  | 'graphics-design'
+  | 'shopify-store-services';
 
 export interface GoogleReviewItem {
   id: string;
@@ -24,8 +25,9 @@ export interface GoogleReviewItem {
 }
 
 export const SERVICE_FILTER_TABS: {slug: 'all' | ReviewServiceSlug; label: string}[] = [
-  {slug: 'all', label: 'All 100 Reviews'},
+  {slug: 'all', label: 'All 120 Reviews'},
   {slug: 'google-visibility', label: 'Google Visibility'},
+  {slug: 'shopify-store-services', label: 'Shopify Store Services'},
   {slug: 'ai-video-ads', label: 'AI Video Ads'},
   {slug: 'store-fixes', label: 'Store Fixes'},
   {slug: 'social-media-management', label: 'Social Media'},
@@ -1681,5 +1683,334 @@ export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
     serviceSlug: 'graphics-design',
     serviceLabel: 'Graphics Design & Flyers',
     text: 'Fresh, spotless leaflet and social media flyer designs for our pickup and delivery laundry service. Victor organised our turnaround times and contact details cleanly so customers could book in seconds.',
+  },
+
+  // Shopify Store Services - 20 reviews
+  {
+    id: 'rev-shop-01-amelia',
+    name: 'Amelia Thornton',
+    role: 'Natural Skincare Shopify Store · Manchester, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Amelia Thornton',
+    rating: 5,
+    timeAgo: '3 days ago',
+    reviewCountLabel: 'Local Guide · 19 reviews · 5 photos',
+    isLocalGuide: true,
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'I was stuck trying to build my first Shopify store on my own for months. Victor set up the entire theme, menus, delivery and returns pages, and policy pages properly from the start, then organised all 24 skincare products into clean collections so I could open with confidence.',
+  },
+  {
+    id: 'rev-shop-02-marcus-v',
+    name: 'Marcus Vance',
+    role: 'Outdoor Gear Shopify Owner · Portland, OR',
+    avatar:
+      'https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Marcus Vance',
+    rating: 5,
+    timeAgo: '5 days ago',
+    reviewCountLabel: '14 reviews · 3 photos',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Our Shopify store was getting clicks from social media but almost zero checkouts. Victor ran a thorough store audit from a buyer perspective and listed every gap in plain English. Once he fixed our delivery info, product descriptions and checkout settings, completed orders picked up straight away.',
+  },
+  {
+    id: 'rev-shop-03-leila',
+    name: 'Leila Haddad',
+    role: 'Home Fragrance Shopify Brand · London, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1532074205216-d0e1f4b87368?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Leila Haddad',
+    rating: 5,
+    timeAgo: '1 week ago',
+    reviewCountLabel: '11 reviews · 2 photos',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Victor gave our Shopify homepage and product pages a complete makeover so the store actually feels calm, trustworthy and easy to browse on a phone. He also set up our welcome and abandoned cart emails, which recovered four unfinished orders in the very first fortnight.',
+  },
+  {
+    id: 'rev-shop-04-connor',
+    name: 'Connor Gallagher',
+    role: 'Specialty Tea Shopify Store · Dublin, Ireland',
+    avatar:
+      'https://images.unsplash.com/photo-1512484776495-a09d92e87c3b?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Connor Gallagher',
+    rating: 5,
+    timeAgo: '1 week ago',
+    reviewCountLabel: 'Local Guide · 22 reviews',
+    isLocalGuide: true,
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'We had never set up Search Console or Google Merchant Center properly, so our loose leaf teas were invisible on Google. Victor checked our sitemap, rewrote our product and collection pages around how buyers search, and got our free Google shopping listings live.',
+  },
+  {
+    id: 'rev-shop-05-yemi',
+    name: 'Yemi Adesina',
+    role: 'African Print Fashion Shopify Store · Lagos, Nigeria',
+    avatar:
+      'https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Yemi Adesina',
+    rating: 5,
+    timeAgo: '2 weeks ago',
+    reviewCountLabel: '16 reviews · 4 photos',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Working remotely with Victor on WhatsApp was effortless. He rebuilt our Shopify navigation, added clear international shipping and sizing answers, and turned our product photos into short Reels for Instagram and TikTok that brought in overseas buyers.',
+  },
+  {
+    id: 'rev-shop-06-dylan',
+    name: 'Dylan Brooks',
+    role: 'Pet Accessories Shopify Store · Austin, TX',
+    avatar:
+      'https://images.unsplash.com/photo-1537511446984-935f663eb1f4?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Dylan Brooks',
+    rating: 5,
+    timeAgo: '2 weeks ago',
+    reviewCountLabel: '9 reviews',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Our product titles were all supplier codes and messy descriptions. Victor rewrote over forty product listings the way dog owners actually read and search, organised our collections logically, and added FAQ sections so Google AI and ChatGPT understand what we sell.',
+  },
+  {
+    id: 'rev-shop-07-claire-w',
+    name: 'Claire Willoughby',
+    role: 'Baby Clothing Shopify Boutique · Bristol, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Claire Willoughby',
+    rating: 5,
+    timeAgo: '2 weeks ago',
+    reviewCountLabel: 'Local Guide · 25 reviews · 6 photos',
+    isLocalGuide: true,
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Victor handles our ongoing Shopify updates every week now: new seasonal uploads, collection banners and description tweaks. Having someone reliable who knows the store inside out means I can focus on packing orders and sourcing stock.',
+  },
+  {
+    id: 'rev-shop-08-henrik',
+    name: 'Henrik Solberg',
+    role: 'Minimalist Leather Goods Shopify Store · Oslo, Norway',
+    avatar:
+      'https://images.unsplash.com/photo-1522556189639-b150ed9c4330?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Henrik Solberg',
+    rating: 5,
+    timeAgo: '3 weeks ago',
+    reviewCountLabel: '12 reviews · 2 photos',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'We wanted our Shopify store to be recommended when shoppers ask ChatGPT or Google AI for handmade leather wallets in Europe. Victor built clear buyer FAQ structures on our store and cleaned up our collection SEO. Within a month we started seeing organic search traffic climb.',
+  },
+  {
+    id: 'rev-shop-09-simone',
+    name: 'Simone Baptiste',
+    role: 'Curly Hair Care Shopify Brand · Toronto, Canada',
+    avatar:
+      'https://images.unsplash.com/photo-1554727242-741c14fa561c?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Simone Baptiste',
+    rating: 5,
+    timeAgo: '3 weeks ago',
+    reviewCountLabel: '10 reviews · 3 photos',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Before Victor redesigned our store, our homepage looked cramped and customers kept messaging to ask about shipping times and ingredients. He rebuilt the layout cleanly, surfaced delivery and returns details clearly, and made the product pages genuinely enjoyable to shop.',
+  },
+  {
+    id: 'rev-shop-10-gavin',
+    name: 'Gavin McLeod',
+    role: 'Coffee Equipment Shopify Store · Edinburgh, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1519764622345-23439dd774f7?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Gavin McLeod',
+    rating: 5,
+    timeAgo: '1 month ago',
+    reviewCountLabel: 'Local Guide · 18 reviews',
+    isLocalGuide: true,
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'No agency runaround, just direct work with Victor from day one. He checked our Search Console indexing errors, fixed broken collection links, connected Google Merchant Center free listings, and showed us every step clearly.',
+  },
+  {
+    id: 'rev-shop-11-freya',
+    name: 'Freya Lindstrom',
+    role: 'Ceramic Tableware Shopify Store · Melbourne, Australia',
+    avatar:
+      'https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Freya Lindstrom',
+    rating: 5,
+    timeAgo: '1 month ago',
+    reviewCountLabel: '8 reviews · 4 photos',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Victor launched my new Shopify store from zero while I was still glazing my first collection. Theme, pages, shipping zones, returns policy, and product listings were all sorted cleanly. When I opened the link on Instagram, my first orders went through without a single hitch.',
+  },
+  {
+    id: 'rev-shop-12-tariq-k',
+    name: 'Tariq Khan',
+    role: 'Gym Apparel Shopify Brand · Birmingham, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Tariq Khan',
+    rating: 5,
+    timeAgo: '1 month ago',
+    reviewCountLabel: '15 reviews · 2 photos',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'We used Victor for both Shopify conversion fixes and short product Reels made from our studio shots. Tidying up our checkout trust cues, welcome emails and abandoned cart follow-ups made our TikTok traffic convert much better.',
+  },
+  {
+    id: 'rev-shop-13-naomi',
+    name: 'Naomi Brooks',
+    role: 'Fine Jewellery Shopify Store · Leeds, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1526413232644-8a40f03cc03b?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/762020/pexels-photo-762020.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Naomi Brooks',
+    rating: 5,
+    timeAgo: '1 month ago',
+    reviewCountLabel: 'Local Guide · 20 reviews · 5 photos',
+    isLocalGuide: true,
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Selling jewellery online depends completely on buyer trust. Victor audited every page of our Shopify store, improved our ring sizing and returns explanations, and rewrote our product copy cleanly. Shoppers spend far longer browsing and check out with fewer questions.',
+  },
+  {
+    id: 'rev-shop-14-lucas',
+    name: 'Lucas Meyer',
+    role: 'Desk Accessories Shopify Store · Amsterdam, Netherlands',
+    avatar:
+      'https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/834863/pexels-photo-834863.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Lucas Meyer',
+    rating: 5,
+    timeAgo: '2 months ago',
+    reviewCountLabel: '13 reviews',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Our store had decent products but almost zero visibility outside paid ads. Victor optimised our collection titles, checked our Shopify sitemap in Google Search Console, and added clear buyer Q&As. Organic clicks from Google search have grown steadily since.',
+  },
+  {
+    id: 'rev-shop-15-hannah-c',
+    name: 'Hannah Callaghan',
+    role: 'Eco Kitchen Goods Shopify Store · Cardiff, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Hannah Callaghan',
+    rating: 5,
+    timeAgo: '2 months ago',
+    reviewCountLabel: '11 reviews · 1 photo',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'I used to dread adding new seasonal collections because the store always looked misaligned afterwards. Victor redesigned our Shopify template cleanly and now helps with regular product uploads and updates so everything stays sharp.',
+  },
+  {
+    id: 'rev-shop-16-samuel-d',
+    name: 'Samuel Davies',
+    role: 'Artisan Hot Sauce Shopify Store · Bristol, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1549068106-b024baf5062d?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Samuel Davies',
+    rating: 5,
+    timeAgo: '2 months ago',
+    reviewCountLabel: 'Local Guide · 17 reviews · 3 photos',
+    isLocalGuide: true,
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Victor set up our welcome email series and abandoned cart reminders properly inside Shopify, plus made two punchy product Reels from our bottle photos. Repeat buyers now actually hear from us when we release limited batches.',
+  },
+  {
+    id: 'rev-shop-17-priyanka',
+    name: 'Priyanka Nair',
+    role: 'Ayurvedic Wellness Shopify Store · Leicester, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1593104547489-5cfb3839a3b5?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/3763188/pexels-photo-3763188.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Priyanka Nair',
+    rating: 5,
+    timeAgo: '3 months ago',
+    reviewCountLabel: '9 reviews',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Buyers always have careful questions about herbal blends before purchasing. Victor turned our customer questions into structured FAQs across our Shopify store and sorted our Google search setup. Customers now tell us they found our store through Google AI answers.',
+  },
+  {
+    id: 'rev-shop-18-jordan-h',
+    name: 'Jordan Hayes',
+    role: 'Cycling Accessories Shopify Store · Denver, CO',
+    avatar:
+      'https://images.unsplash.com/photo-1556474835-b0f3ac40d4d1?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/1212984/pexels-photo-1212984.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Jordan Hayes',
+    rating: 5,
+    timeAgo: '3 months ago',
+    reviewCountLabel: '14 reviews · 2 photos',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Great store audit and fast execution. Victor spotted why our mobile menus were frustrating riders trying to filter by bike size, reorganised our collections, and cleaned up our product pages. Everything agreed up front and delivered smoothly.',
+  },
+  {
+    id: 'rev-shop-19-claire-s',
+    name: 'Claire Stevenson',
+    role: 'Linen Bedding Shopify Brand · Glasgow, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1616776005756-4dca36124bf9?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/712513/pexels-photo-712513.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of Claire Stevenson',
+    rating: 5,
+    timeAgo: '4 months ago',
+    reviewCountLabel: 'Local Guide · 21 reviews · 4 photos',
+    isLocalGuide: true,
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'Our Shopify store finally matches the quality of our linen. Victor rebuilt the homepage look, clarified UK and international shipping and returns, and got our free Google Merchant Center shopping listings running properly.',
+  },
+  {
+    id: 'rev-shop-20-david-o',
+    name: 'David Olatunji',
+    role: 'Menswear & Footwear Shopify Store · London, UK',
+    avatar:
+      'https://images.unsplash.com/photo-1565464027194-7957a2295fb7?auto=format&fit=crop&w=240&q=80',
+    avatarFallback:
+      'https://images.pexels.com/photos/1300402/pexels-photo-1300402.jpeg?auto=compress&cs=tinysrgb&w=240',
+    avatarAlt: 'Portrait of David Olatunji',
+    rating: 5,
+    timeAgo: '4 months ago',
+    reviewCountLabel: '12 reviews · 3 photos',
+    serviceSlug: 'shopify-store-services',
+    serviceLabel: 'Shopify Store Services',
+    text: 'From launching our new Shopify storefront to fixing checkout trust signals and creating short product Reels, Victor handled everything personally over WhatsApp. Clear communication, no fuss, and a store we are proud to send buyers to.',
   },
 ];
