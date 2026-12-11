@@ -93,6 +93,12 @@ export function Footer() {
           <p>
             {BUSINESS_FACTS.businessName} · {BUSINESS_FACTS.ownerFullName} ({BUSINESS_FACTS.ownerKnownAs})
           </p>
+          <Link
+            to="/ai-video-ads"
+            className="text-[#B3B2AB] hover:text-[#F59E0B] transition-colors"
+          >
+            AI Video Ads
+          </Link>
         </div>
       </div>
     </footer>

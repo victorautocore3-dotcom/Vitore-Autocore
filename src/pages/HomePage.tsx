@@ -336,6 +336,14 @@ export function HomePage() {
                               aria-hidden="true"
                             />
                           </Link>
+                          {service.path === '/ai-video-ads' && (
+                            <Link
+                              to="/ai-video-ads"
+                              className="text-sm font-medium text-[#B3B2AB] hover:text-[#F59E0B] transition-colors"
+                            >
+                              AI Video Ads
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </div>
